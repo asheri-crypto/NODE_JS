@@ -1,0 +1,72 @@
+const os = require('os');
+
+console.log('========= SYSTEM INFORMATION =========\n');
+
+console.log('Hostname:      ', os.hostname());
+console.log('OS Type:       ', os.type());
+console.log('Platform:      ', os.platform());
+console.log('Architecture:  ', os.arch());
+console.log('OS Release:    ', os.release());
+console.log('Endianness:    ', os.endianness());
+console.log('Temp Directory:', os.tmpdir());
+console.log('EOL:           ', JSON.stringify(os.EOL));
+
+console.log('\n========= CPU INFORMATION =========\n');
+console.log('CPU Cores:     ', os.cpus().length);
+console.log('CPU Model:     ', os.cpus()[0].model);
+console.log('CPU Speed:     ', os.cpus()[0].speed + ' MHz');
+console.log('Load Average:  ', os.loadavg());
+
+const uptimeSeconds = os.uptime();
+const hours   = Math.floor(uptimeSeconds / 3600);
+const minutes = Math.floor((uptimeSeconds % 3600) / 60);
+console.log('Uptime:        ', `${hours}h ${minutes}m`);
+
+console.log('\n========= MEMORY INFORMATION =========\n');
+const totalGB = (os.totalmem() / (1024 ** 3)).toFixed(2);
+const freeGB  = (os.freemem()  / (1024 ** 3)).toFixed(2);
+console.log('Total RAM:     ', totalGB + ' GB');
+console.log('Free  RAM:     ', freeGB  + ' GB');
+
+console.log('\n========= NETWORK INFORMATION =========\n');
+const interfaces = os.networkInterfaces();
+Object.keys(interfaces).forEach(name => {
+    interfaces[name].forEach(details => {
+        if (details.family === 'IPv4' && !details.internal) {
+            console.log('Interface:  ', name);
+            console.log('IP Address: ', details.address);
+        }
+    });
+});
+```
+
+**Sample Output:**
+```
+========= SYSTEM INFORMATION =========
+
+Hostname:       DESKTOP-HP123
+OS Type:        Windows_NT
+Platform:       win32
+Architecture:   x64
+OS Release:     10.0.19045
+Endianness:     LE
+Temp Directory: C:\Users\HP\AppData\Local\Temp
+EOL:            "\r\n"
+
+========= CPU INFORMATION =========
+
+CPU Cores:      8
+CPU Model:      Intel(R) Core(TM) i7-8750H @ 2.20GHz
+CPU Speed:      2200 MHz
+Load Average:   [ 0, 0, 0 ]
+Uptime:         3h 45m
+
+========= MEMORY INFORMATION =========
+
+Total RAM:      8.00 GB
+Free  RAM:      2.34 GB
+
+========= NETWORK INFORMATION =========
+
+Interface:      Wi-Fi
+IP Address:     192.168.1.105
